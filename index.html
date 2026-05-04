@@ -407,9 +407,9 @@
 
     <script>
         angular.module('TodoApp', []).controller('C', function ($scope) {
-            $scope.th = localStorage.getItem('ml_v15_th') || 'light';
+            $scope.th = localStorage.getItem('ml_v20_th') || 'light';
             document.documentElement.setAttribute('data-theme', $scope.th);
-            $scope.tg = () => { $scope.th = $scope.th === 'light' ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', $scope.th); localStorage.setItem('ml_v15_th', $scope.th); };
+            $scope.tg = () => { $scope.th = $scope.th === 'light' ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', $scope.th); localStorage.setItem('ml_v20_th', $scope.th); };
 
             $scope.allRefs = [
                 { n: 'Python DS Handbook', a: 'Jake VanderPlas', u: 'https://jakevdp.github.io/PythonDataScienceHandbook/' },
@@ -556,6 +556,18 @@
                             ]
                         },
                         {
+                            n: 'Part 1: Summaries', u: 'https://course.fast.ai/', items: [
+                                { n: 'Lesson 1 Summary', lu: 'https://course.fast.ai/Lessons/Summaries/lesson1.html' },
+                                { n: 'Lesson 2 Summary', lu: 'https://course.fast.ai/Lessons/Summaries/lesson2.html' },
+                                { n: 'Lesson 3 Summary', lu: 'https://course.fast.ai/Lessons/Summaries/lesson3.html' },
+                                { n: 'Lesson 4 Summary', lu: 'https://course.fast.ai/Lessons/Summaries/lesson4.html' },
+                                { n: 'Lesson 5 Summary', lu: 'https://course.fast.ai/Lessons/Summaries/lesson5.html' },
+                                { n: 'Lesson 6 Summary', lu: 'https://course.fast.ai/Lessons/Summaries/lesson6.html' },
+                                { n: 'Lesson 7 Summary', lu: 'https://course.fast.ai/Lessons/Summaries/lesson7.html' },
+                                { n: 'Lesson 8 Summary', lu: 'https://course.fast.ai/Lessons/Summaries/lesson8.html' }
+                            ]
+                        },
+                        {
                             n: 'Part 2: Lessons', u: 'https://course.fast.ai/', items: [
                                 { n: 'Part 2 Overview', lu: 'https://course.fast.ai/Lessons/part2.html' },
                                 { n: 'L9: Stable Diffusion', lu: 'https://course.fast.ai/Lessons/lesson9.html' },
@@ -574,7 +586,16 @@
                                 { n: 'L22: Karras et al (2022)', lu: 'https://course.fast.ai/Lessons/lesson22.html' },
                                 { n: 'L23: Super-resolution', lu: 'https://course.fast.ai/Lessons/lesson23.html' },
                                 { n: 'L24: Attention & Transformers', lu: 'https://course.fast.ai/Lessons/lesson24.html' },
-                                { n: 'L25: Latent Diffusion', lu: 'https://course.fast.ai/Lessons/lesson25.html' }
+                                { n: 'L25: Latent Diffusion', lu: 'https://course.fast.ai/Lessons/lesson25.html' },
+                                { n: 'Bonus: Lesson 9a', lu: 'https://youtu.be/0_BBRNYInx8' },
+                                { n: 'Bonus: Lesson 9b', lu: 'https://youtu.be/mYpjmM7O-30' }
+                            ]
+                        },
+                        {
+                            n: 'fast.ai Resources', u: 'https://course.fast.ai/', items: [
+                                { n: 'The Book (Fastbook)', lu: 'https://course.fast.ai/Resources/book.html' },
+                                { n: 'fast.ai Forums', lu: 'https://course.fast.ai/Resources/forums.html' },
+                                { n: 'Kaggle Resources', lu: 'https://course.fast.ai/Resources/kaggle.html' }
                             ]
                         }
                     ]
@@ -590,14 +611,14 @@
                                 { n: 'Ch 5: The forecaster\'s toolbox', lu: 'https://otexts.com/fpppy/05-toolbox.html' },
                                 { n: 'Ch 6: Judgmental forecasts', lu: 'https://otexts.com/fpppy/06-judgmental.html' },
                                 { n: 'Ch 7: Time series regression models', lu: 'https://otexts.com/fpppy/07-regression.html' },
-                                { n: 'Ch 8: Exponential smoothing', lu: 'https://otexts.com/fpppy/08-exponential-smoothing.html' },
+                                { n: 'Ch 8: Exponential smoothing', lu: 'https://otexts.com/fpppy/08-smoothing.html' },
                                 { n: 'Ch 9: ARIMA models', lu: 'https://otexts.com/fpppy/09-arima.html' },
-                                { n: 'Ch 10: Dynamic regression models', lu: 'https://otexts.com/fpppy/10-dynamic-regression.html' },
-                                { n: 'Ch 11: Forecasting hierarchical and grouped', lu: 'https://otexts.com/fpppy/11-hierarchical-forecasting.html' },
+                                { n: 'Ch 10: Dynamic regression models', lu: 'https://otexts.com/fpppy/10-dynamic.html' },
+                                { n: 'Ch 11: Forecasting hierarchical and grouped', lu: 'https://otexts.com/fpppy/11-hierarchical.html' },
                                 { n: 'Ch 12: Advanced forecasting methods', lu: 'https://otexts.com/fpppy/12-advanced.html' },
                                 { n: 'Ch 13: Some practical forecasting issues', lu: 'https://otexts.com/fpppy/13-practical.html' },
-                                { n: 'Ch 14: Neural networks', lu: 'https://otexts.com/fpppy/14-neural-networks.html' },
-                                { n: 'Ch 15: Foundation forecasting models', lu: 'https://otexts.com/fpppy/15-foundation-models.html' }
+                                { n: 'Ch 14: Neural networks', lu: 'https://otexts.com/fpppy/14-nn.html' },
+                                { n: 'Ch 15: Foundation forecasting models', lu: 'https://otexts.com/fpppy/15-foundation.html' }
                             ]
                         }
                     ]
@@ -606,7 +627,7 @@
 
             $scope.showRefs = false;
             $scope.closeRefs = () => { $scope.showRefs = false; };
-            const saved = JSON.parse(localStorage.getItem('ml_v15_data') || '[]');
+            const saved = JSON.parse(localStorage.getItem('ml_v20_data') || '[]');
             $scope.tasks = [];
             $scope.stages.forEach(s => s.res.forEach(r => r.items.forEach(t => {
                 const sv = saved.find(x => x.n === t.n);
@@ -617,8 +638,8 @@
             $scope.tk = (t) => { t.done = !t.done; t.at = t.done ? new Date().toISOString() : null; $scope.save(); };
             $scope.save = () => {
                 const s = $scope.tasks.filter(t => t.done).map(t => ({ n: t.n, done: true, at: t.at }));
-                localStorage.setItem('ml_v15_th', $scope.th);
-                localStorage.setItem('ml_v15_data', JSON.stringify(s));
+                localStorage.setItem('ml_v20_th', $scope.th);
+                localStorage.setItem('ml_v20_data', JSON.stringify(s));
             };
             $scope.doneCount = () => $scope.tasks.filter(t => t.done).length;
             $scope.progress = () => Math.round(($scope.doneCount() / $scope.tasks.length) * 100) || 0;
