@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="TodoApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI/ML Mastery Tracker</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --sub: #666666;
+            --border: #eeeeee;
+            --hover: #f9f9f9;
+            --accent: #000000;
+        }
+
+        [data-theme='dark'] {
+            --bg: #0a0a0a;
+            --text: #ffffff;
+            --sub: #888888;
+            --border: #1a1a1a;
+            --hover: #111111;
+            --accent: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding-top: 70px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 850px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: none;
+            border: 1px solid var(--text);
+            color: var(--text);
+            padding: 4px 10px;
+            cursor: pointer;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .p-sect {
+            margin-bottom: 40px;
+            position: sticky;
+            top: 60px;
+            background: var(--bg);
+            z-index: 900;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .p-text {
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .p-bar {
+            height: 2px;
+            background: var(--border);
+            overflow: hidden;
+        }
+
+        .p-fill {
+            height: 100%;
+            background: var(--text);
+            transition: 0.4s ease;
+        }
+
+        .stage {
+            margin-bottom: 100px;
+        }
+
+        .stage-head {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--text);
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stage-desc {
+            font-size: 0.8rem;
+            color: var(--sub);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .res-box {
+            margin-bottom: 50px;
+        }
+
+        .res-head {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text);
+            background: var(--hover);
+            padding: 8px 12px;
+            border-left: 3px solid var(--text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .res-link {
+            font-size: 0.6rem;
+            color: var(--sub);
+            text-decoration: none;
+        }
+
+        .res-link:hover {
+            text-decoration: underline;
+            color: var(--text);
+        }
+
+        .task-list {
+            margin-top: 10px;
+        }
+
+        .task {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .task:hover {
+            background: var(--hover);
+        }
+
+        .task.done {
+            opacity: 0.3;
+        }
+
+        .check {
+            width: 14px;
+            height: 14px;
+            border: 1px solid var(--text);
+            flex-shrink: 0;
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .done .check::after {
+            content: '✕';
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        .t-main {
+            flex: 1;
+        }
+
+        .t-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .t-info {
+            font-size: 0.75rem;
+            color: var(--sub);
+            margin-top: 2px;
+        }
+
+        .t-deep-link {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: underline;
+            margin-top: 6px;
+            opacity: 0.6;
+        }
+
+        .t-deep-link:hover {
+            opacity: 1;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal {
+            background: var(--bg);
+            border: 2px solid var(--text);
+            width: 100%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 50px 30px 30px 30px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 900;
+            line-height: 1;
+            transition: 0.2s;
+        }
+
+        .modal-close:hover {
+            opacity: 0.5;
+        }
+
+        .modal h2 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--text);
+            padding-bottom: 10px;
+        }
+
+        .ref-item {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .ref-item b {
+            font-size: 0.8rem;
+            display: block;
+        }
+
+        .ref-item span {
+            font-size: 0.7rem;
+            color: var(--sub);
+        }
+
+        footer {
+            margin-top: 100px;
+            padding: 60px 0;
+            border-top: 1px solid var(--text);
+        }
+
+        .f-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .f-item b {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            margin-bottom: 10px;
+        }
+
+        .f-item p {
+            font-size: 0.75rem;
+            color: var(--sub);
+        }
+    </style>
+</head>
+
+<body ng-controller="C">
+    <nav>
+        <div class="nav-inner">
+            <div class="nav-logo">AI LEARNING PATH</div>
+            <div class="nav-links">
+                <button class="nav-btn" ng-click="showRefs = true">References</button>
+                <button class="nav-btn" ng-click="tg()">{{th === 'light' ? 'Dark' : 'Light'}}</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="p-sect">
+            <div class="p-text"><span>{{progress()}}% Mastery</span><span>{{doneCount()}}/{{tasks.length}}</span></div>
+            <div class="p-bar">
+                <div class="p-fill" ng-style="{width: progress()+'%'}"></div>
+            </div>
+        </section>
+
+        <div class="stages">
+            <div class="stage" ng-repeat="s in stages">
+                <div class="stage-head"><span>STAGE {{s.id}}: {{s.n}}</span><span>{{s.h}}</span></div>
+                <p class="stage-desc">{{s.d}}</p>
+
+                <div class="res-box" ng-repeat="r in s.res">
+                    <div class="res-head">
+                        <span>{{r.n}}</span>
+                        <a ng-href="{{r.u}}" target="_blank" class="res-link" ng-click="$event.stopPropagation()">Main
+                            Site →</a>
+                    </div>
+                    <div class="task-list">
+                        <div class="task" ng-repeat="t in r.items" ng-class="{done: t.done}" ng-click="tk(t)">
+                            <div class="check"></div>
+                            <div class="t-main">
+                                <div class="t-name">{{t.n}}</div>
+                                <div class="t-info" ng-if="t.i">{{t.i}}</div>
+                                <a ng-if="t.lu" ng-href="{{t.lu}}" target="_blank" class="t-deep-link"
+                                    ng-click="$event.stopPropagation()">Read Content →</a>
+                                <span style="font-size: 0.6rem; font-weight: 800; margin-top: 5px; display: block;"
+                                    ng-if="t.done">FINISHED: {{t.at | date:'yyyy-MM-dd'}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="f-grid">
+                <div class="f-item"><b>Principles</b>
+                    <p>Build from scratch. Every module has a 'Read' and 'Code' phase. Don't move to Stage 3 without
+                        mastering Stage 1.</p>
+                </div>
+                <div class="f-item"><b>Data Persistence</b>
+                    <p>All data is saved in your browser (LocalStorage). No login required.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal-overlay" ng-if="showRefs" ng-click="closeRefs()">
+        <div class="modal" ng-click="$event.stopPropagation()">
+            <div class="modal-close" ng-click="closeRefs()">✕</div>
+            <h2>Full Resource List</h2>
+            <div class="ref-item" ng-repeat="r in allRefs">
+                <b>{{r.n}}</b>
+                <span>{{r.a}}</span>
+                <a ng-href="{{r.u}}" target="_blank" class="res-link">Visit Site →</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        angular.module('TodoApp', []).controller('C', function ($scope) {
+            $scope.th = localStorage.getItem('ml_v15_th') || 'light';
+            document.documentElement.setAttribute('data-theme', $scope.th);
+            $scope.tg = () => { $scope.th = $scope.th === 'light' ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', $scope.th); localStorage.setItem('ml_v15_th', $scope.th); };
+
+            $scope.allRefs = [
+                { n: 'Python DS Handbook', a: 'Jake VanderPlas', u: 'https://jakevdp.github.io/PythonDataScienceHandbook/' },
+                { n: 'Dive into Deep Learning', a: 'D2L.ai', u: 'https://d2l.ai/' },
+                { n: 'mlcourse.ai', a: 'Yury Kashnitsky', u: 'https://mlcourse.ai/' },
+                { n: 'Inferential Thinking', a: 'UC Berkeley', u: 'https://inferentialthinking.com/' },
+                { n: 'DS: A First Introduction', a: 'UBC', u: 'https://python.datasciencebook.ca/' },
+                { n: 'Hello Algo', a: 'Animated DSA', u: 'https://www.hello-algo.com/en/' },
+                { n: 'MS AI for Beginners', a: 'Microsoft', u: 'https://microsoft.github.io/AI-For-Beginners/' },
+                { n: 'Karpathy: Zero to Hero', a: 'Andrej Karpathy', u: 'https://karpathy.ai/zero-to-hero.html' },
+                { n: 'fast.ai', a: 'Jeremy Howard', u: 'https://course.fast.ai/' },
+                { n: 'Forecasting (FPPPY)', a: 'Hyndman', u: 'https://otexts.com/fpppy/' }
+            ];
+
+            $scope.stages = [
+                {
+                    id: 0, n: 'References & Setup', h: 'Reference', d: 'Preparation and quick-access documentation.', res: [
+                        {
+                            n: 'Dive into Deep Learning (Front Matter)', u: 'https://d2l.ai/', items: [
+                                { n: 'Preface', lu: 'https://d2l.ai/chapter_preface/index.html' },
+                                { n: 'Installation', lu: 'https://d2l.ai/chapter_installation/index.html' },
+                                { n: 'Notation', lu: 'https://d2l.ai/chapter_notation/index.html' }
+                            ]
+                        },
+                        {
+                            n: 'Python Data Science Handbook', u: 'https://jakevdp.github.io/PythonDataScienceHandbook/', items: [
+                                { n: '1. IPython: Beyond Normal Python', lu: 'https://jakevdp.github.io/PythonDataScienceHandbook/01.00-ipython-beyond-normal-python.html' },
+                                { n: '2. Introduction to NumPy', lu: 'https://jakevdp.github.io/PythonDataScienceHandbook/02.00-introduction-to-numpy.html' },
+                                { n: '3. Data Manipulation with Pandas', lu: 'https://jakevdp.github.io/PythonDataScienceHandbook/03.00-introduction-to-pandas.html' },
+                                { n: '4. Visualization with Matplotlib', lu: 'https://jakevdp.github.io/PythonDataScienceHandbook/04.00-introduction-to-matplotlib.html' },
+                                { n: '5. Machine Learning', lu: 'https://jakevdp.github.io/PythonDataScienceHandbook/05.00-machine-learning.html' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 1, n: 'Foundations', h: '100h', d: 'Build the mental models of data and algorithms.', res: [
+                        {
+                            n: 'Inferential Thinking (Berkeley)', u: 'https://inferentialthinking.com/', items: [
+                                { n: 'Ch 1: Data Science', lu: 'https://inferentialthinking.com/chapters/01/what-is-data-science.html' },
+                                { n: 'Ch 2: Causality', lu: 'https://inferentialthinking.com/chapters/02/causality-and-experiments.html' },
+                                { n: 'Ch 3: Programming', lu: 'https://inferentialthinking.com/chapters/03/programming-in-python.html' },
+                                { n: 'Ch 6: Tables', lu: 'https://inferentialthinking.com/chapters/06/Tables.html' },
+                                { n: 'Ch 9: Randomness', lu: 'https://inferentialthinking.com/chapters/09/Randomness.html' },
+                                { n: 'Ch 12: Comparing Samples', lu: 'https://inferentialthinking.com/chapters/12/Comparing_Two_Samples.html' },
+                                { n: 'Ch 15: Prediction', lu: 'https://inferentialthinking.com/chapters/15/Prediction.html' },
+                                { n: 'Ch 17: Classification', lu: 'https://inferentialthinking.com/chapters/17/Classification.html' }
+                            ]
+                        },
+                        {
+                            n: 'DS: A First Introduction (UBC)', u: 'https://python.datasciencebook.ca/', items: [
+                                { n: 'Ch 1: Python and Pandas', lu: 'https://python.datasciencebook.ca/intro.html' },
+                                { n: 'Ch 2: Reading Data Local/Web', lu: 'https://python.datasciencebook.ca/reading.html' },
+                                { n: 'Ch 3: Cleaning/Wrangling', lu: 'https://python.datasciencebook.ca/wrangling.html' },
+                                { n: 'Ch 4: Effective Visualization', lu: 'https://python.datasciencebook.ca/viz.html' },
+                                { n: 'Ch 5: Classification I', lu: 'https://python.datasciencebook.ca/classification1.html' },
+                                { n: 'Ch 6: Classification II', lu: 'https://python.datasciencebook.ca/classification2.html' },
+                                { n: 'Ch 7: Regression I: k-NN', lu: 'https://python.datasciencebook.ca/regression1.html' },
+                                { n: 'Ch 8: Regression II: Linear', lu: 'https://python.datasciencebook.ca/regression2.html' },
+                                { n: 'Ch 9: Clustering', lu: 'https://python.datasciencebook.ca/clustering.html' },
+                                { n: 'Ch 10: Statistical Inference', lu: 'https://python.datasciencebook.ca/inference.html' },
+                                { n: 'Ch 11: Jupyter', lu: 'https://python.datasciencebook.ca/jupyter.html' },
+                                { n: 'Ch 12: Version Control', lu: 'https://python.datasciencebook.ca/version-control.html' },
+                                { n: 'Ch 13: Computer Setup', lu: 'https://python.datasciencebook.ca/setup.html' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 2, n: 'Core Machine Learning', h: '80h', d: 'Practical application and classical models.', res: [
+                        {
+                            n: 'mlcourse.ai', u: 'https://mlcourse.ai/', items: [
+                                { n: 'Topic 1: Pandas', lu: 'https://mlcourse.ai/book/topic01/topic01_pandas_data_analysis.html' },
+                                { n: 'Topic 2: Visualization', lu: 'https://mlcourse.ai/book/topic02/topic02_visual_data_analysis.html' },
+                                { n: 'Topic 3: Trees/k-NN', lu: 'https://mlcourse.ai/book/topic03/topic03_decision_trees_kNN.html' },
+                                { n: 'Topic 4: Linear Models', lu: 'https://mlcourse.ai/book/topic04/topic4_linear_models_part1_mse_likelihood_bias_variance.html' },
+                                { n: 'Topic 5: Random Forest', lu: 'https://mlcourse.ai/book/topic05/topic5_part1_bagging.html' },
+                                { n: 'Topic 6: Features', lu: 'https://mlcourse.ai/book/topic06/topic6_feature_engineering_feature_selection.html' },
+                                { n: 'Topic 7: Unsupervised', lu: 'https://mlcourse.ai/book/topic07/topic7_pca_clustering.html' },
+                                { n: 'Topic 8: Vowpal Wabbit', lu: 'https://mlcourse.ai/book/topic08/topic08_sgd_hashing_vowpal_wabbit.html' },
+                                { n: 'Topic 9: Time Series', lu: 'https://mlcourse.ai/book/topic09/topic9_part1_time_series_python.html' },
+                                { n: 'Topic 10: Gradient Boosting', lu: 'https://mlcourse.ai/book/topic10/topic10_gradient_boosting.html' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 3, n: 'Dive into Deep Learning (D2L)', h: '200h', d: 'The exhaustive D2L curriculum mapping every chapter and appendix.', res: [
+                        {
+                            n: 'Part 1: The Basics', u: 'https://d2l.ai/', items: [
+                                { n: '1. Introduction', lu: 'https://d2l.ai/chapter_introduction/index.html' },
+                                { n: '2. Preliminaries', lu: 'https://d2l.ai/chapter_preliminaries/index.html' },
+                                { n: '3. Linear Neural Networks (Regression)', lu: 'https://d2l.ai/chapter_linear-regression/index.html' },
+                                { n: '4. Linear Neural Networks (Classification)', lu: 'https://d2l.ai/chapter_linear-classification/index.html' },
+                                { n: '5. Multilayer Perceptrons', lu: 'https://d2l.ai/chapter_multilayer-perceptrons/index.html' },
+                                { n: '6. Builders\' Guide', lu: 'https://d2l.ai/chapter_builders-guide/index.html' }
+                            ]
+                        },
+                        {
+                            n: 'Part 2: Architectures', u: 'https://d2l.ai/', items: [
+                                { n: '7. Convolutional Neural Networks', lu: 'https://d2l.ai/chapter_convolutional-neural-networks/index.html' },
+                                { n: '8. Modern Convolutional Neural Networks', lu: 'https://d2l.ai/chapter_convolutional-modern/index.html' },
+                                { n: '9. Recurrent Neural Networks', lu: 'https://d2l.ai/chapter_recurrent-neural-networks/index.html' },
+                                { n: '10. Modern Recurrent Neural Networks', lu: 'https://d2l.ai/chapter_recurrent-modern/index.html' },
+                                { n: '11. Attention Mechanisms and Transformers', lu: 'https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html' }
+                            ]
+                        },
+                        {
+                            n: 'Part 3: Performance & Specialized', u: 'https://d2l.ai/', items: [
+                                { n: '12. Optimization Algorithms', lu: 'https://d2l.ai/chapter_optimization/index.html' },
+                                { n: '13. Computational Performance', lu: 'https://d2l.ai/chapter_computational-performance/index.html' },
+                                { n: '14. Computer Vision', lu: 'https://d2l.ai/chapter_computer-vision/index.html' },
+                                { n: '15. NLP: Pretraining', lu: 'https://d2l.ai/chapter_natural-language-processing-pretraining/index.html' },
+                                { n: '16. NLP: Applications', lu: 'https://d2l.ai/chapter_natural-language-processing-applications/index.html' },
+                                { n: '17. Reinforcement Learning', lu: 'https://d2l.ai/chapter_reinforcement-learning/index.html' },
+                                { n: '18. Gaussian Processes', lu: 'https://d2l.ai/chapter_gaussian-processes/index.html' },
+                                { n: '19. Hyperparameter Optimization', lu: 'https://d2l.ai/chapter_hyperparameter-optimization/index.html' },
+                                { n: '20. Generative Adversarial Networks', lu: 'https://d2l.ai/chapter_generative-adversarial-networks/index.html' },
+                                { n: '21. Recommender Systems', lu: 'https://d2l.ai/chapter_recommender-systems/index.html' }
+                            ]
+                        },
+                        {
+                            n: 'D2L Appendices', u: 'https://d2l.ai/', items: [
+                                { n: '22. Mathematics for Deep Learning', lu: 'https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/index.html' },
+                                { n: '23. Tools for Deep Learning', lu: 'https://d2l.ai/chapter_appendix-tools-for-deep-learning/index.html' },
+                                { n: 'References', lu: 'https://d2l.ai/chapter_references/index.html' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 4, n: 'Practical Deep Learning (fast.ai)', h: '150h', d: 'The full fast.ai curriculum including lessons, summaries, and resources.', res: [
+                        {
+                            n: 'Part 1: Lessons', u: 'https://course.fast.ai/', items: [
+                                { n: 'L1: Getting Started', lu: 'https://course.fast.ai/Lessons/lesson1.html' },
+                                { n: 'L2: Deployment', lu: 'https://course.fast.ai/Lessons/lesson2.html' },
+                                { n: 'L3: Neural Net Foundations', lu: 'https://course.fast.ai/Lessons/lesson3.html' },
+                                { n: 'L4: NLP', lu: 'https://course.fast.ai/Lessons/lesson4.html' },
+                                { n: 'L5: From-scratch Model', lu: 'https://course.fast.ai/Lessons/lesson5.html' },
+                                { n: 'L6: Random Forests', lu: 'https://course.fast.ai/Lessons/lesson6.html' },
+                                { n: 'L7: Collaborative Filtering', lu: 'https://course.fast.ai/Lessons/lesson7.html' },
+                                { n: 'L8: CNNs', lu: 'https://course.fast.ai/Lessons/lesson8.html' },
+                                { n: 'Bonus: Data Ethics', lu: 'https://course.fast.ai/Lessons/lesson8a.html' }
+                            ]
+                        },
+                        {
+                            n: 'Part 2: Lessons', u: 'https://course.fast.ai/', items: [
+                                { n: 'Part 2 Overview', lu: 'https://course.fast.ai/Lessons/part2.html' },
+                                { n: 'L9: Stable Diffusion', lu: 'https://course.fast.ai/Lessons/lesson9.html' },
+                                { n: 'L10: Diving Deeper', lu: 'https://course.fast.ai/Lessons/lesson10.html' },
+                                { n: 'L11: Matrix Multiplication', lu: 'https://course.fast.ai/Lessons/lesson11.html' },
+                                { n: 'L12: Mean Shift Clustering', lu: 'https://course.fast.ai/Lessons/lesson12.html' },
+                                { n: 'L13: Backprop & MLP', lu: 'https://course.fast.ai/Lessons/lesson13.html' },
+                                { n: 'L14: Backpropagation', lu: 'https://course.fast.ai/Lessons/lesson14.html' },
+                                { n: 'L15: Autoencoders', lu: 'https://course.fast.ai/Lessons/lesson15.html' },
+                                { n: 'L16: Learner Framework', lu: 'https://course.fast.ai/Lessons/lesson16.html' },
+                                { n: 'L17: Initialization', lu: 'https://course.fast.ai/Lessons/lesson17.html' },
+                                { n: 'L18: Accelerated SGD & ResNet', lu: 'https://course.fast.ai/Lessons/lesson18.html' },
+                                { n: 'L19: DDPM & Dropout', lu: 'https://course.fast.ai/Lessons/lesson19.html' },
+                                { n: 'L20: Mixed Precision', lu: 'https://course.fast.ai/Lessons/lesson20.html' },
+                                { n: 'L21: DDIM', lu: 'https://course.fast.ai/Lessons/lesson21.html' },
+                                { n: 'L22: Karras et al (2022)', lu: 'https://course.fast.ai/Lessons/lesson22.html' },
+                                { n: 'L23: Super-resolution', lu: 'https://course.fast.ai/Lessons/lesson23.html' },
+                                { n: 'L24: Attention & Transformers', lu: 'https://course.fast.ai/Lessons/lesson24.html' },
+                                { n: 'L25: Latent Diffusion', lu: 'https://course.fast.ai/Lessons/lesson25.html' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 5, n: 'Specialist Tracks', h: '60h', d: 'Vertical specialization after the core.', res: [
+                        {
+                            n: 'Forecasting (FPPPY)', u: 'https://otexts.com/fpppy/', items: [
+                                { n: 'Ch 1: Getting Started', lu: 'https://otexts.com/fpppy/01-getting-started.html' },
+                                { n: 'Ch 2: Time series graphics', lu: 'https://otexts.com/fpppy/02-graphics.html' },
+                                { n: 'Ch 3: Time series decomposition', lu: 'https://otexts.com/fpppy/03-decomposition.html' },
+                                { n: 'Ch 4: Time series features', lu: 'https://otexts.com/fpppy/04-features.html' },
+                                { n: 'Ch 5: The forecaster\'s toolbox', lu: 'https://otexts.com/fpppy/05-toolbox.html' },
+                                { n: 'Ch 6: Judgmental forecasts', lu: 'https://otexts.com/fpppy/06-judgmental.html' },
+                                { n: 'Ch 7: Time series regression models', lu: 'https://otexts.com/fpppy/07-regression.html' },
+                                { n: 'Ch 8: Exponential smoothing', lu: 'https://otexts.com/fpppy/08-exponential-smoothing.html' },
+                                { n: 'Ch 9: ARIMA models', lu: 'https://otexts.com/fpppy/09-arima.html' },
+                                { n: 'Ch 10: Dynamic regression models', lu: 'https://otexts.com/fpppy/10-dynamic-regression.html' },
+                                { n: 'Ch 11: Forecasting hierarchical and grouped', lu: 'https://otexts.com/fpppy/11-hierarchical-forecasting.html' },
+                                { n: 'Ch 12: Advanced forecasting methods', lu: 'https://otexts.com/fpppy/12-advanced.html' },
+                                { n: 'Ch 13: Some practical forecasting issues', lu: 'https://otexts.com/fpppy/13-practical.html' },
+                                { n: 'Ch 14: Neural networks', lu: 'https://otexts.com/fpppy/14-neural-networks.html' },
+                                { n: 'Ch 15: Foundation forecasting models', lu: 'https://otexts.com/fpppy/15-foundation-models.html' }
+                            ]
+                        }
+                    ]
+                }
+            ];
+
+            $scope.showRefs = false;
+            $scope.closeRefs = () => { $scope.showRefs = false; };
+            const saved = JSON.parse(localStorage.getItem('ml_v15_data') || '[]');
+            $scope.tasks = [];
+            $scope.stages.forEach(s => s.res.forEach(r => r.items.forEach(t => {
+                const sv = saved.find(x => x.n === t.n);
+                t.done = !!sv?.done; t.at = sv?.at || null;
+                $scope.tasks.push(t);
+            })));
+
+            $scope.tk = (t) => { t.done = !t.done; t.at = t.done ? new Date().toISOString() : null; $scope.save(); };
+            $scope.save = () => {
+                const s = $scope.tasks.filter(t => t.done).map(t => ({ n: t.n, done: true, at: t.at }));
+                localStorage.setItem('ml_v15_th', $scope.th);
+                localStorage.setItem('ml_v15_data', JSON.stringify(s));
+            };
+            $scope.doneCount = () => $scope.tasks.filter(t => t.done).length;
+            $scope.progress = () => Math.round(($scope.doneCount() / $scope.tasks.length) * 100) || 0;
+        });
+    </script>
+</body>
+
+</html>
